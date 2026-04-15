@@ -50,6 +50,7 @@
         font-family: "Noto Sans TC", sans-serif;
         color: var(--text);
         line-height: 1.75;
+        overflow-x: hidden;
         background:
           radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 24%),
           linear-gradient(180deg, #f9f4ed 0%, #f1ece4 48%, #f7f3ee 100%);
@@ -69,39 +70,6 @@
       a {
         color: inherit;
         text-decoration: none;
-      }
-
-      h1,
-      h2,
-      h3,
-      p,
-      li,
-      .tag,
-      .flow-pill,
-      .hero-note,
-      .bubble,
-      .btn,
-      .eyebrow {
-        word-break: keep-all;
-        overflow-wrap: normal;
-        line-break: strict;
-      }
-
-      h1,
-      h2,
-      h3,
-      .hero-subtitle,
-      .section-subtitle,
-      .cta-copy {
-        text-wrap: balance;
-      }
-
-      p,
-      li,
-      .bubble,
-      .tag,
-      .hero-note {
-        text-wrap: pretty;
       }
 
       .inline-link {
@@ -254,10 +222,13 @@
 
       h1 {
         margin-top: 20px;
-        max-width: 10ch;
         font-size: clamp(2.25rem, 4vw, 4rem);
         font-weight: 900;
         letter-spacing: -0.035em;
+      }
+
+      h1 span {
+        display: block;
       }
 
       .hero-subtitle {
@@ -368,7 +339,10 @@
       }
 
       .section-head {
-        display: block;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-end;
         margin-bottom: 28px;
       }
 
@@ -418,6 +392,7 @@
         height: 100%;
         display: flex;
         flex-direction: column;
+        min-width: 0;
       }
 
       .card-kicker,
@@ -490,6 +465,10 @@
         gap: 18px;
       }
 
+      .workflow-band > * {
+        min-width: 0;
+      }
+
       .flow-strip {
         display: flex;
         gap: 12px;
@@ -539,13 +518,8 @@
         border: 1px solid rgba(74, 53, 35, 0.08);
         font-size: 0.9rem;
         color: var(--muted);
-      }
-
-      .compact-card p,
-      .compact-card .mini-list li,
-      .compact-card .step-list li,
-      .compact-card .note-list li {
-        max-width: none;
+        min-width: 0;
+        overflow-wrap: anywhere;
       }
 
       .grid-3 > .card,
@@ -585,6 +559,16 @@
       }
 
       @media (max-width: 1080px) {
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 840px) {
         .hero-wrap,
         .workflow-band,
         .grid-3,
@@ -597,9 +581,14 @@
         .hero-notes {
           grid-template-columns: 1fr;
         }
+
+        .topbar-inner {
+          display: grid;
+          justify-items: start;
+        }
       }
 
-      @media (max-width: 720px) {
+      @media (max-width: 560px) {
         .topbar-inner,
         section,
         footer {
@@ -626,9 +615,70 @@
           padding-top: 44px;
         }
 
+        .hero-wrap,
+        .hero-copy,
+        .hero-side,
+        .phone-shell,
+        .chat,
+        .bubble,
+        .tag-row,
+        .flow-strip {
+          min-width: 0;
+          max-width: 100%;
+        }
+
+        .hero-copy,
+        .hero-side {
+          overflow: hidden;
+        }
+
         h1 {
-          max-width: 8ch;
-          font-size: clamp(2rem, 10vw, 2.9rem);
+          max-width: none;
+          font-size: clamp(1.9rem, 9.2vw, 2.45rem);
+          line-height: 1.08;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+
+        h1 br {
+          display: none;
+        }
+
+        .hero-subtitle {
+          max-width: none;
+          font-size: 1rem;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+
+        .section-subtitle,
+        .workflow p,
+        .callout p,
+        .card p,
+        .faq-item p,
+        .checklist p,
+        .example p {
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .phone-shell {
+          padding: 14px;
+        }
+
+        .bubble {
+          max-width: 100%;
+          font-size: 0.92rem;
+          overflow-wrap: anywhere;
+          word-break: break-word;
         }
 
         .nav {
@@ -657,12 +707,14 @@
           <div class="hero-wrap">
             <div class="hero-copy">
               <div class="eyebrow">給新手的 AI 私人助理建立指南</div>
-              <h1>不用會寫很多程式<br />也能做自己的私人助理</h1>
+              <h1>
+                <span>不用會寫很多程式</span>
+                <span>也能做自己的</span>
+                <span>私人助理</span>
+              </h1>
               <p class="hero-subtitle">
-                這份懶人包專門寫給第一次接觸的人。你只要先抓住三個核心功能
-                <strong>待辦事項</strong>
-                <strong>行事曆</strong>
-                <strong>刪除和取消</strong>
+                這份懶人包專門寫給第一次接觸的人。
+                你只要先抓住三個核心功能：待辦事項、行事曆、刪除和取消，
                 就能先做出一個真的用得起來的版本。
               </p>
               <div class="hero-actions">
@@ -680,7 +732,7 @@
                 </div>
                 <div class="hero-note">
                   <strong>AI 理解</strong>
-                  OpenAI 協助判斷新增或取消
+                  OpenAI 幫你判斷要新增還是取消
                 </div>
               </div>
             </div>
@@ -691,10 +743,10 @@
                   <div class="phone-notch"></div>
                 </div>
                 <div class="chat">
-                  <div class="bubble bubble-user">明天下午提醒我先做教案，晚上再跟阿哲吃飯。</div>
-                  <div class="bubble bubble-ai">已幫你新增待辦：做教案，並建立晚上與阿哲吃飯的行程。</div>
+                  <div class="bubble bubble-user">明天下午提醒我先做教案，<br />晚上再跟阿哲吃飯。</div>
+                  <div class="bubble bubble-ai">已幫你新增待辦：做教案，<br />並建立晚上與阿哲吃飯的行程。</div>
                   <div class="bubble bubble-user">取消明天阿哲的行程。</div>
-                  <div class="bubble bubble-ai">我找到以下行程，請回覆編號或「全部」確認刪除。</div>
+                  <div class="bubble bubble-ai">我找到以下行程，<br />請回覆編號或「全部」確認刪除。</div>
                   <div class="bubble bubble-user">全部</div>
                   <div class="bubble bubble-ai">已完成刪除以下項目。</div>
                 </div>
