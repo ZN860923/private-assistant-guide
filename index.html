@@ -368,10 +368,7 @@
       }
 
       .section-head {
-        display: flex;
-        justify-content: space-between;
-        gap: 18px;
-        align-items: flex-end;
+        display: block;
         margin-bottom: 28px;
       }
 
@@ -466,25 +463,6 @@
         gap: 10px;
       }
 
-      .card .mini-list,
-      .card .step-list,
-      .card .note-list,
-      .workflow .mini-list,
-      .workflow .step-list,
-      .workflow .note-list,
-      .callout .mini-list,
-      .callout .step-list,
-      .callout .note-list,
-      .checklist .mini-list,
-      .checklist .step-list,
-      .checklist .note-list,
-      .faq-item .mini-list,
-      .faq-item .step-list,
-      .faq-item .note-list {
-        margin-top: auto;
-        padding-top: 18px;
-      }
-
       .mini-list li,
       .step-list li,
       .note-list li {
@@ -563,14 +541,11 @@
         color: var(--muted);
       }
 
-      .compact-card p {
-        max-width: 26ch;
-      }
-
+      .compact-card p,
       .compact-card .mini-list li,
       .compact-card .step-list li,
       .compact-card .note-list li {
-        max-width: 24ch;
+        max-width: none;
       }
 
       .grid-3 > .card,
@@ -705,7 +680,7 @@
                 </div>
                 <div class="hero-note">
                   <strong>AI 理解</strong>
-                  OpenAI 幫你判斷要新增還是取消
+                  OpenAI 協助判斷新增或取消
                 </div>
               </div>
             </div>
