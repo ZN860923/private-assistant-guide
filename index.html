@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>私人助理懶人包｜新手也能自己做</title>
+    <meta
+      name="description"
+      content="給新手看的私人助理懶人包。用 LINE 當輸入口，搭配待辦事項、Google Calendar 行事曆與取消和刪除功能，快速做出自己的 AI 私人助理。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f2eb;
+        --bg-deep: #efe7dc;
+        --paper: rgba(255, 252, 246, 0.86);
+        --paper-strong: #fffdf8;
+        --text: #302721;
+        --muted: #72665c;
+        --line: rgba(74, 53, 35, 0.12);
+        --brand: #bf5b38;
+        --brand-deep: #8d3f23;
+        --brand-soft: #f5d8c9;
+        --green: #4e7c62;
+        --green-soft: #ddebe2;
+        --gold: #cb9952;
+        --shadow: 0 24px 60px rgba(71, 51, 34, 0.12);
+        --radius-xl: 30px;
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --radius-sm: 14px;
+        --max: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Noto Sans TC", sans-serif;
+        color: var(--text);
+        line-height: 1.75;
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 24%),
+          linear-gradient(180deg, #f9f4ed 0%, #f1ece4 48%, #f7f3ee 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.16) 25%, transparent 25%) 0 0 / 34px 34px,
+          linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) 0 0 / 34px 34px;
+        opacity: 0.35;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      li,
+      .tag,
+      .flow-pill,
+      .hero-note,
+      .bubble,
+      .btn,
+      .eyebrow {
+        word-break: keep-all;
+        overflow-wrap: normal;
+        line-break: strict;
+      }
+
+      h1,
+      h2,
+      h3,
+      .hero-subtitle,
+      .section-subtitle,
+      .cta-copy {
+        text-wrap: balance;
+      }
+
+      p,
+      li,
+      .bubble,
+      .tag,
+      .hero-note {
+        text-wrap: pretty;
+      }
+
+      .inline-link {
+        color: var(--brand-deep);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+        font-weight: 700;
+      }
+
+      .inline-link:hover {
+        color: var(--brand);
+      }
+
+      .page {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page::before,
+      .page::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(20px);
+        z-index: 0;
+      }
+
+      .page::before {
+        width: 420px;
+        height: 420px;
+        top: 60px;
+        right: -140px;
+        background: rgba(191, 91, 56, 0.14);
+      }
+
+      .page::after {
+        width: 420px;
+        height: 420px;
+        bottom: 140px;
+        left: -180px;
+        background: rgba(78, 124, 98, 0.14);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        background: rgba(249, 244, 237, 0.78);
+        border-bottom: 1px solid rgba(74, 53, 35, 0.08);
+      }
+
+      .topbar-inner,
+      section,
+      footer {
+        position: relative;
+        z-index: 1;
+        width: min(calc(100% - 32px), var(--max));
+        margin: 0 auto;
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+      }
+
+      .brand {
+        font-family: "Noto Serif TC", serif;
+        font-weight: 900;
+        font-size: 1.02rem;
+        letter-spacing: 0.08em;
+      }
+
+      .nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav a {
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      section {
+        padding: 84px 0;
+      }
+
+      .hero {
+        padding-top: 68px;
+      }
+
+      .hero-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .panel,
+      .hero-copy,
+      .hero-side,
+      .card,
+      .checklist,
+      .workflow,
+      .faq-item,
+      .callout,
+      .example {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .hero-copy,
+      .hero-side {
+        padding: 34px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(221, 235, 226, 0.86);
+        color: var(--green);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      h1,
+      .section-title,
+      .cta-title {
+        font-family: "Noto Serif TC", serif;
+      }
+
+      h1 {
+        margin-top: 20px;
+        max-width: 10ch;
+        font-size: clamp(2.25rem, 4vw, 4rem);
+        font-weight: 900;
+        letter-spacing: -0.035em;
+      }
+
+      .hero-subtitle {
+        margin-top: 20px;
+        max-width: 38rem;
+        font-size: 1.08rem;
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        color: #fffaf6;
+        background: linear-gradient(135deg, #c86843, #a44628);
+        box-shadow: 0 16px 32px rgba(164, 70, 40, 0.22);
+      }
+
+      .btn-secondary {
+        color: var(--brand-deep);
+        background: rgba(255, 251, 246, 0.72);
+        border: 1px solid rgba(191, 91, 56, 0.22);
+      }
+
+      .hero-notes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .hero-note {
+        padding: 14px 16px;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.58);
+        border: 1px solid rgba(74, 53, 35, 0.08);
+        min-height: 108px;
+      }
+
+      .hero-note strong {
+        display: block;
+        font-size: 1.1rem;
+      }
+
+      .phone-shell {
+        background: linear-gradient(180deg, #2c2a2b 0%, #111011 100%);
+        border-radius: 38px;
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #f8f4f1;
+      }
+
+      .phone-top {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+
+      .phone-notch {
+        width: 120px;
+        height: 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .chat {
+        display: grid;
+        gap: 12px;
+      }
+
+      .bubble {
+        max-width: 88%;
+        padding: 14px 16px;
+        border-radius: 22px;
+        font-size: 0.95rem;
+      }
+
+      .bubble-user {
+        justify-self: end;
+        background: #91e56d;
+        color: #17350f;
+        border-bottom-right-radius: 8px;
+      }
+
+      .bubble-ai {
+        justify-self: start;
+        background: rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.92);
+        border-bottom-left-radius: 8px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-end;
+        margin-bottom: 28px;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 3.2vw, 3rem);
+        font-weight: 900;
+      }
+
+      .section-subtitle {
+        max-width: 38rem;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+
+      .grid-3,
+      .grid-2,
+      .grid-steps,
+      .faq-grid {
+        display: grid;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .faq-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card,
+      .workflow,
+      .callout,
+      .example,
+      .faq-item,
+      .checklist {
+        padding: 26px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-kicker,
+      .step-no {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 42px;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: var(--brand-soft);
+        color: var(--brand-deep);
+        font-weight: 900;
+      }
+
+      .card h3,
+      .workflow h3,
+      .faq-item h3,
+      .callout h3,
+      .example h3 {
+        margin-top: 16px;
+        font-size: 1.3rem;
+      }
+
+      .card p,
+      .workflow p,
+      .faq-item p,
+      .callout p,
+      .example p {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+
+      .mini-list,
+      .step-list,
+      .note-list {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .card .mini-list,
+      .card .step-list,
+      .card .note-list,
+      .workflow .mini-list,
+      .workflow .step-list,
+      .workflow .note-list,
+      .callout .mini-list,
+      .callout .step-list,
+      .callout .note-list,
+      .checklist .mini-list,
+      .checklist .step-list,
+      .checklist .note-list,
+      .faq-item .mini-list,
+      .faq-item .step-list,
+      .faq-item .note-list {
+        margin-top: auto;
+        padding-top: 18px;
+      }
+
+      .mini-list li,
+      .step-list li,
+      .note-list li {
+        padding-left: 18px;
+        position: relative;
+      }
+
+      .mini-list li::before,
+      .step-list li::before,
+      .note-list li::before {
+        content: "";
+        position: absolute;
+        top: 0.75em;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--brand);
+        transform: translateY(-50%);
+      }
+
+      .workflow-band {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .flow-strip {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .flow-pill {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(74, 53, 35, 0.08);
+        color: var(--text);
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+
+      .callout {
+        background: linear-gradient(135deg, rgba(221, 235, 226, 0.82), rgba(255, 248, 241, 0.9));
+      }
+
+      .checklist {
+        background: linear-gradient(135deg, rgba(255, 248, 241, 0.92), rgba(245, 216, 201, 0.85));
+      }
+
+      .code-block {
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: var(--radius-md);
+        background: #221d19;
+        color: #f8efe8;
+        overflow-x: auto;
+        font-size: 0.95rem;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .tag {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(74, 53, 35, 0.08);
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .compact-card p {
+        max-width: 26ch;
+      }
+
+      .compact-card .mini-list li,
+      .compact-card .step-list li,
+      .compact-card .note-list li {
+        max-width: 24ch;
+      }
+
+      .grid-3 > .card,
+      .grid-2 > .card,
+      .grid-steps > .card,
+      .faq-grid > .faq-item {
+        min-height: 100%;
+      }
+
+      .cta {
+        padding-top: 24px;
+      }
+
+      .cta-box {
+        padding: 36px;
+        background:
+          radial-gradient(circle at top right, rgba(255, 255, 255, 0.5), transparent 28%),
+          linear-gradient(135deg, rgba(191, 91, 56, 0.98), rgba(109, 52, 31, 0.96));
+        color: #fff8f2;
+      }
+
+      .cta-title {
+        font-size: clamp(2rem, 3vw, 2.9rem);
+        font-weight: 900;
+      }
+
+      .cta-copy {
+        margin-top: 14px;
+        max-width: 42rem;
+        color: rgba(255, 248, 242, 0.88);
+      }
+
+      footer {
+        padding: 32px 0 56px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 1080px) {
+        .hero-wrap,
+        .workflow-band,
+        .grid-3,
+        .grid-steps,
+        .grid-2,
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-notes {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar-inner,
+        section,
+        footer {
+          width: min(calc(100% - 20px), var(--max));
+        }
+
+        section {
+          padding: 68px 0;
+        }
+
+        .hero-copy,
+        .hero-side,
+        .card,
+        .workflow,
+        .callout,
+        .example,
+        .faq-item,
+        .checklist,
+        .cta-box {
+          padding: 22px;
+        }
+
+        .hero {
+          padding-top: 44px;
+        }
+
+        h1 {
+          max-width: 8ch;
+          font-size: clamp(2rem, 10vw, 2.9rem);
+        }
+
+        .nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">私人助理懶人包</div>
+          <nav class="nav">
+            <a href="#start">先看這裡</a>
+            <a href="#features">三大功能</a>
+            <a href="#workflow">怎麼做</a>
+            <a href="#examples">口語範例</a>
+            <a href="#faq">常見問題</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="start">
+          <div class="hero-wrap">
+            <div class="hero-copy">
+              <div class="eyebrow">給新手的 AI 私人助理建立指南</div>
+              <h1>不用會寫很多程式<br />也能做自己的私人助理</h1>
+              <p class="hero-subtitle">
+                這份懶人包專門寫給第一次接觸的人。你只要先抓住三個核心功能
+                <strong>待辦事項</strong>
+                <strong>行事曆</strong>
+                <strong>刪除和取消</strong>
+                就能先做出一個真的用得起來的版本。
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#workflow">直接看步驟</a>
+                <a class="btn btn-secondary" href="#examples">先看口語範例</a>
+              </div>
+              <div class="hero-notes">
+                <div class="hero-note">
+                  <strong>輸入口</strong>
+                  用 LINE 說一句話就能下指令
+                </div>
+                <div class="hero-note">
+                  <strong>記錄位置</strong>
+                  可放 Notion 或 Google Calendar
+                </div>
+                <div class="hero-note">
+                  <strong>AI 理解</strong>
+                  OpenAI 幫你判斷要新增還是取消
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-side">
+              <div class="phone-shell">
+                <div class="phone-top">
+                  <div class="phone-notch"></div>
+                </div>
+                <div class="chat">
+                  <div class="bubble bubble-user">明天下午提醒我先做教案，晚上再跟阿哲吃飯。</div>
+                  <div class="bubble bubble-ai">已幫你新增待辦：做教案，並建立晚上與阿哲吃飯的行程。</div>
+                  <div class="bubble bubble-user">取消明天阿哲的行程。</div>
+                  <div class="bubble bubble-ai">我找到以下行程，請回覆編號或「全部」確認刪除。</div>
+                  <div class="bubble bubble-user">全部</div>
+                  <div class="bubble bubble-ai">已完成刪除以下項目。</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="features">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">這個懶人包只先教你三件事</h2>
+              <p class="section-subtitle">
+                先把最常用、最有感的功能做起來，你就已經有一個可以每天真的用的私人助理了。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card compact-card">
+              <div class="card-kicker">01</div>
+              <h3>待辦事項</h3>
+              <p>
+                對 LINE 說一句話，助理就能幫你記成待辦。
+              </p>
+              <ul class="mini-list">
+                <li>適合提醒和待完成事項</li>
+                <li>常見說法是提醒我和記一下</li>
+                <li>可放 Notion 或其他工具</li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="card-kicker">02</div>
+              <h3>行事曆</h3>
+              <p>
+                有明確時間的事，就交給 Google Calendar。
+              </p>
+              <ul class="mini-list">
+                <li>適合吃飯 聚餐 會議</li>
+                <li>例如明天六點 週五三點</li>
+                <li>建立後直接進行事曆</li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="card-kicker">03</div>
+              <h3>刪除和取消</h3>
+              <p>
+                先列候選，再確認刪除，比較安全。
+              </p>
+              <ul class="mini-list">
+                <li>支援刪除 取消 移除</li>
+                <li>支援單筆 多筆 全部</li>
+                <li>不會直接誤刪資料</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="structure">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">最簡單的架構長這樣</h2>
+              <p class="section-subtitle">
+                你不用一開始就想得太複雜。先把它想成「LINE 收到一句話，AI 幫你判斷，最後把資料寫到對的位置」。
+              </p>
+            </div>
+          </div>
+
+          <div class="workflow-band">
+            <div class="workflow">
+              <h3>實際資料流</h3>
+              <div class="flow-strip">
+                <div class="flow-pill">LINE</div>
+                <div class="flow-pill">OpenAI 語意理解</div>
+                <div class="flow-pill">待辦工具</div>
+                <div class="flow-pill">Google Calendar</div>
+                <div class="flow-pill">刪除確認</div>
+              </div>
+              <p>
+                你可以把 LINE 當成「輸入口」，把 OpenAI 當成「判斷大腦」，把 Notion 或 Google Calendar 當成「記錄位置」。
+                這樣就算之後你想換待辦工具，整體架構也不會整個推倒重來。
+              </p>
+            </div>
+
+            <div class="callout">
+              <h3>新手最重要的觀念</h3>
+              <p>
+                先不要追求功能很多。先把能新增待辦、能排行程、能取消或刪除做好，你就已經有一個 80 分而且真的能用的版本。
+              </p>
+              <div class="tag-row">
+                <span class="tag">輸入口：LINE</span>
+                <span class="tag">判斷：OpenAI</span>
+                <span class="tag">待辦：Notion 或替代工具</span>
+                <span class="tag">行程：Google Calendar</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="workflow">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">新手照這四步做就好</h2>
+              <p class="section-subtitle">
+                不要一開始就想做成超完整 SaaS。先做出一個你自己能每天使用的版本，再來考慮商業化或擴充。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-steps">
+            <article class="card compact-card">
+              <div class="step-no">步驟 1</div>
+              <h3>決定待辦放哪裡</h3>
+              <p>先決定待辦要記在哪裡。</p>
+              <ul class="step-list">
+                <li>重視整理感就選 Notion</li>
+                <li>想快一點就先用 Sheet</li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="step-no">步驟 2</div>
+              <h3>讓 LINE 收到訊息</h3>
+              <p>先讓 LINE 能把訊息送進你的系統。</p>
+              <ul class="step-list">
+                <li>建立 LINE channel</li>
+                <li>設定 webhook URL</li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="step-no">步驟 3</div>
+              <h3>讓 AI 幫你判斷</h3>
+              <p>OpenAI 幫你判斷這句話要做什麼。</p>
+              <ul class="step-list">
+                <li>提醒我多半是待辦</li>
+                <li>明天六點多半是行程</li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="step-no">步驟 4</div>
+              <h3>加上刪除保護</h3>
+              <p>刪除先確認，不要直接執行。</p>
+              <ul class="step-list">
+                <li>避免誤刪</li>
+                <li>也更適合商業化</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="install">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">安裝步驟</h2>
+              <p class="section-subtitle">
+                如果你想真的把私人助理做起來，最簡單的方式不是一次搞懂所有技術，而是照順序一項一項接起來。下面這版是給完全新手用的安裝流程。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="workflow">
+              <h3>安裝前先準備的東西</h3>
+              <ul class="step-list">
+                <li>
+                  一個
+                  <a class="inline-link" href="https://developers.line.biz/console/" target="_blank" rel="noreferrer">LINE Developers Console</a>
+                  帳號，讓你能建立官方帳號與 webhook
+                </li>
+                <li>
+                  一個
+                  <a class="inline-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">OpenAI API key</a>
+                  ，讓 AI 能理解你的口語
+                </li>
+                <li>
+                  一個 Google 帳號，因為你要用
+                  <a class="inline-link" href="https://calendar.google.com/" target="_blank" rel="noreferrer">Google Calendar</a>
+                  或
+                  <a class="inline-link" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noreferrer">Google 試算表</a>
+                </li>
+                <li>
+                  如果你想把待辦放 Notion，就再準備一個
+                  <a class="inline-link" href="https://www.notion.so/profile/integrations" target="_blank" rel="noreferrer">Notion integration</a>
+                </li>
+              </ul>
+              <p>
+                你可以把這四個東西想成 LINE 是入口，OpenAI 是大腦，Google 和 Notion 是資料放置的位置。
+              </p>
+            </article>
+
+            <article class="workflow">
+              <h3>最推薦的安裝順序</h3>
+              <ul class="step-list">
+                <li>先建 LINE channel，拿到 webhook 入口</li>
+                <li>再準備 OpenAI API key</li>
+                <li>再決定待辦放 Notion 還是先放 Google Sheet</li>
+                <li>最後接 Google Calendar，讓有時間的事情能進行事曆</li>
+              </ul>
+              <p>
+                這樣做的好處是，你就算先只做到待辦，也已經能開始用；不用一開始就把所有東西一次接完。
+              </p>
+            </article>
+
+            <article class="card compact-card">
+              <div class="card-kicker">步驟 1</div>
+              <h3>建立 LINE 輸入口</h3>
+              <p>
+                先建立一個能接 webhook 的 LINE 官方帳號。
+              </p>
+              <ul class="mini-list">
+                <li>先在 <a class="inline-link" href="https://developers.line.biz/console/" target="_blank" rel="noreferrer">Console</a> 建立 provider</li>
+                <li>再建立 Messaging API channel</li>
+                <li>
+                  之後到
+                  <a class="inline-link" href="https://developers.line.biz/console/" target="_blank" rel="noreferrer">Messaging API 設定頁</a>
+                  把 webhook URL 貼回去
+                </li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="card-kicker">步驟 2</div>
+              <h3>建立 AI 理解層</h3>
+              <p>
+                建立 OpenAI API key，讓助理聽得懂人話。
+              </p>
+              <ul class="mini-list">
+                <li>在 <a class="inline-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">API keys</a> 建立金鑰</li>
+                <li>
+                  到
+                  <a class="inline-link" href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noreferrer">Billing</a>
+                  確認額度可用
+                </li>
+                <li>之後把 key 填進設定值</li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="card-kicker">步驟 3</div>
+              <h3>決定待辦記在哪裡</h3>
+              <p>
+                先決定資料要進 Notion 還是 Google Sheet。
+              </p>
+              <ul class="mini-list">
+                <li>Notion：比較好整理</li>
+                <li>Google Sheet：比較快上手</li>
+                <li>之後都可以再升級</li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="card-kicker">步驟 4</div>
+              <h3>接上 Google Calendar</h3>
+              <p>
+                有時間點的事情，就交給 Google Calendar。
+              </p>
+              <ul class="mini-list">
+                <li>有時間點的事進 Calendar</li>
+                <li>只有提醒沒有明確時段的事進待辦</li>
+                <li>這是最重要的分流原則</li>
+              </ul>
+            </article>
+
+            <article class="callout">
+              <h3>你可以把安裝理解成這一句話</h3>
+              <p>
+                「先讓 LINE 收得到訊息，再讓 AI 聽得懂，最後再決定把資料寫去哪裡。」
+                如果你只記得這句話，也足夠開始了。
+              </p>
+              <div class="tag-row">
+                <span class="tag"><a class="inline-link" href="https://developers.line.biz/console/" target="_blank" rel="noreferrer">LINE Console</a></span>
+                <span class="tag"><a class="inline-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">OpenAI API</a></span>
+                <span class="tag"><a class="inline-link" href="https://calendar.google.com/" target="_blank" rel="noreferrer">Google Calendar</a></span>
+                <span class="tag"><a class="inline-link" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noreferrer">Google Sheet</a></span>
+                <span class="tag"><a class="inline-link" href="https://www.notion.so/profile/integrations" target="_blank" rel="noreferrer">Notion Integration</a></span>
+              </div>
+            </article>
+
+            <article class="checklist">
+              <h3>安裝完成後的最小測試</h3>
+              <ul class="note-list">
+                <li>測一句待辦：明天下午提醒我先做教案</li>
+                <li>測一句行程：明天晚上六點跟阿哲吃飯</li>
+                <li>測一句刪除：取消明天阿哲的行程</li>
+                <li>確認待辦、Google Calendar、刪除流程都有動起來</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="tool-choice">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">待辦一定要 Notion 嗎？不一定。</h2>
+              <p class="section-subtitle">
+                你前面有提到這點很重要，所以我這裡直接講清楚：待辦只是「被記住」，不一定非要進 Notion。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card compact-card">
+              <div class="card-kicker">選 Notion</div>
+              <h3>適合想把資料整理得漂亮的人</h3>
+              <p>
+                想做分類、狀態和儀表板，就選 Notion。
+              </p>
+              <ul class="mini-list">
+                <li>優點：好整理、好擴充、好展示</li>
+                <li>缺點：設定稍微多一點</li>
+              </ul>
+            </article>
+
+            <article class="card compact-card">
+              <div class="card-kicker">不選 Notion</div>
+              <h3>適合想先求能用的人</h3>
+              <p>
+                想先求能用，Google Sheet 就很夠用了。
+              </p>
+              <ul class="mini-list">
+                <li>優點：快、簡單、很好起步</li>
+                <li>缺點：長期整理能力不如 Notion</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="examples">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">你可以直接對助理這樣說</h2>
+              <p class="section-subtitle">
+                這一段是最重要的口語範例。你以後拿去教別人，也可以直接從這裡開始。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="example">
+              <h3>待辦事項</h3>
+              <div class="code-block">
+明天下午提醒我先做教案
+<br />幫我記一下，這週要把報告弄完
+<br />提醒我下班前打給阿哲
+              </div>
+            </article>
+
+            <article class="example">
+              <h3>行事曆</h3>
+              <div class="code-block">
+明天晚上六點跟阿哲吃飯
+<br />週五下午三點安排會議
+<br />後天晚上七點去聚餐
+              </div>
+            </article>
+
+            <article class="example">
+              <h3>刪除和取消單筆</h3>
+              <div class="code-block">
+取消明天阿哲的行程
+<br />刪掉健身計畫那個待辦
+<br />把明天六點那個吃飯取消
+              </div>
+            </article>
+
+            <article class="example">
+              <h3>刪除和取消多筆或全部</h3>
+              <div class="code-block">
+1,2
+<br />第一個和第三個
+<br />全部
+<br />全部取消
+<br />全部刪除
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="delete-flow">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">刪除功能怎麼設計，最不容易出事？</h2>
+              <p class="section-subtitle">
+                最安全的做法不是直接刪，而是先列候選再確認。這不只適合你自己用，也很適合之後拿來服務別人。
+              </p>
+            </div>
+          </div>
+
+          <div class="workflow-band">
+            <div class="workflow">
+              <h3>推薦流程</h3>
+              <ul class="step-list">
+                <li>使用者說：取消明天阿哲的行程</li>
+                <li>系統先找候選：列出 1 到 3 筆最像的</li>
+                <li>使用者回：1、1,2、完整名稱，或全部</li>
+                <li>系統再真的刪除</li>
+              </ul>
+              <p>
+                這樣就算使用者口語講得很模糊，也不會一瞬間把資料誤刪掉。
+              </p>
+            </div>
+
+            <div class="checklist">
+              <h3>安全規則建議</h3>
+              <ul class="note-list">
+                <li>「全部」只作用在這一次列出的候選清單</li>
+                <li>不要直接把整個 Notion 或整個 Google Calendar 清空</li>
+                <li>支援「取消」當作停止刪除流程</li>
+                <li>每次刪除都留一筆記錄在 Sheet 或 log</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="beginner-checklist">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">完全新手的起手式</h2>
+              <p class="section-subtitle">
+                如果你現在要教一個完全沒碰過的人，最簡單就是照這張清單走。
+              </p>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <ul class="note-list">
+              <li>先決定：待辦要放 Notion，還是先放別的地方</li>
+              <li>先有一個 LINE 官方帳號，作為輸入口</li>
+              <li>先有 OpenAI API，作為語意理解</li>
+              <li>有要排行程，就接 Google Calendar</li>
+              <li>刪除功能一律先列候選，再確認</li>
+              <li>第一版只做三件事：待辦、行事曆、刪除</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="commercial">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">如果你之後想幫別人做，怎麼做最省力？</h2>
+              <p class="section-subtitle">
+                這裡不是技術細節，而是你之後產品化最重要的思路。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card compact-card">
+              <div class="card-kicker">先做</div>
+              <h3>標準版模板</h3>
+              <p>
+                先固定同一套骨架，不要每次重做。
+              </p>
+            </article>
+
+            <article class="card compact-card">
+              <div class="card-kicker">再做</div>
+              <h3>把差異改成設定</h3>
+              <p>
+                每個人的差異盡量改成設定值，不要改程式。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="cta">
+          <div class="cta-box">
+            <h2 class="cta-title">你現在最好的做法，不是做最完整，而是先做最能用。</h2>
+            <p class="cta-copy">
+              先把待辦、行事曆、刪除三件事做穩。只要這三個功能順，你的私人助理就已經不是玩具，而是可以每天真正幫你省力的工具。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-secondary" href="#workflow">重新看步驟</a>
+              <a class="btn btn-secondary" href="#examples">直接看口語範例</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">常見問題</h2>
+              <p class="section-subtitle">
+                這一段我特別用很白話的方式寫，方便你之後直接拿去教別人。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-grid">
+            <article class="faq-item">
+              <h3>我一定要用 Notion 嗎？</h3>
+              <p>
+                不一定。Notion 比較適合想整理得漂亮的人。如果你只是想先做出一個能記住事情的助理，Google Sheet 或其他待辦工具也可以先上。
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>我一定要用 Google Calendar 嗎？</h3>
+              <p>
+                如果你想把有時間的事情排進真正的行程表，Google Calendar 很適合。它的好處是成熟、穩定，而且多數人本來就已經在用。
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>刪除功能為什麼要這麼麻煩？</h3>
+              <p>
+                因為口語常常很模糊。先列候選、再確認，看起來多一步，但能大幅減少誤刪，這對你自己用和幫別人做都很重要。
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>我之後想商業化可以嗎？</h3>
+              <p>
+                可以，但不要靠「每個人都手動進後台貼程式」來擴張。正確方向是先做標準版模板，再把差異抽成設定值。
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        這份頁面適合當成「私人助理教學懶人包」第一版。之後你如果要，我們可以再把它延伸成：安裝流程版、商業化方案版、或客戶 onboarding 版。
+      </footer>
+    </div>
+  </body>
+</html>
